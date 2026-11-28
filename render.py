@@ -98,7 +98,7 @@ LEADS = [
     ("GAZA", "MIDDLE EAST", "CONFLICT", "CONFIRMED", "Strike kills two MSF staff at a Gaza clinic",
      "Doctors Without Borders says its colleagues died when a strike hit the clinic; no independent account of the target.",
      "clinic", RED),
-    ("CANADA", "AMERICAS", "JUSTICE", "REPORTED", "Prosecutors seek 25 years for a poison seller",
+    ("CANADA", "N. AMERICA", "JUSTICE", "REPORTED", "Prosecutors seek 25 years for a poison seller",
      "Kenneth Law sold a product used in 93 deaths; Canadian prosecutors ask for a quarter-century behind bars.",
      "gavel", NAVY),
     ("NORWAY", "EUROPE", "BUSINESS", "CONFIRMED", "Norse Atlantic files for bankruptcy",
@@ -113,10 +113,10 @@ LEADS = [
     ("HONG KONG", "EAST ASIA", "ACCIDENT", "REPORTED", "Ferry hits a dock by an oil depot, hurting 24",
      "A high-speed ferry struck a floating dock beside the depot; about two dozen people were hurt, none fatally.",
      "ferry", TEAL),
-    ("RUSSIA", "EUROPE", "MILITARY", "OFFICIAL", "Putin unveils a nuclear-powered missile submarine",
+    ("RUSSIA", "E. EUROPE", "MILITARY", "OFFICIAL", "Putin unveils a nuclear-powered missile submarine",
      "The navy takes delivery of the boat and says five more of the class will follow before 2030.",
      "submarine", "#22405E"),
-    ("UNITED STATES", "AMERICAS", "CYBER", "REPORTED", "Hackers breach the Air Force's Cloud One",
+    ("UNITED STATES", "N. AMERICA", "CYBER", "REPORTED", "Hackers breach the Air Force's Cloud One",
      "Intruders reached the service's flagship cloud platform; the Pentagon says it is assessing the damage.",
      "cloud", PURPLE),
     ("JAPAN", "EAST ASIA", "SPORT", "OFFICIAL", "Malinin sets a short-programme world record",
@@ -132,47 +132,46 @@ BRIEFS = [
     ("KENYA", "AFRICA", "Cult leader convicted of manslaughter over 100 deaths"),
     ("INDIA", "SOUTH ASIA", "Police free 160 foreigners in a cyber-fraud trafficking raid"),
     ("BANGLADESH", "SOUTH ASIA", "Clashes over brick kilns injure 20; 50 crude bombs fired"),
-    ("MEXICO-US", "AMERICAS", "Mexico protests DEA tip lines aimed at officials"),
+    ("MEXICO-US", "N. AMERICA", "Mexico protests DEA tip lines aimed at officials"),
     ("LATVIA", "EUROPE", "Drone alert scrambles NATO fighter jets"),
     ("IRAQ", "MIDDLE EAST", "Trump backs Baghdad's push to control armed groups"),
     ("SAUDI ARABIA", "MIDDLE EAST", "Riyadh moves to keep Iraq and Venezuela inside OPEC"),
     ("PHILIPPINES", "SOUTHEAST ASIA", "VP Duterte refuses to quit during an impeachment trial"),
-    ("PUERTO RICO", "AMERICAS", "Protests over the cost of living fill San Juan"),
+    ("PUERTO RICO", "N. AMERICA", "Protests over the cost of living fill San Juan"),
     ("UNITED KINGDOM", "EUROPE", "Cyber incident pauses DWP web services; payments continue"),
     ("SOUTH KOREA", "EAST ASIA", "Six rescued North Korean fishermen sent home"),
     ("LEBANON", "MIDDLE EAST", "Beirut seeks to extend the UNIFIL mission"),
-    ("SERBIA", "EUROPE", "Student movement names a presidential candidate"),
-    ("ECUADOR", "AMERICAS", "Noboa sets out a plan against record violence"),
+    ("SERBIA", "E. EUROPE", "Student movement names a presidential candidate"),
+    ("ECUADOR", "LATIN AM.", "Noboa sets out a plan against record violence"),
     ("AUSTRALIA", "OCEANIA", "Victoria votes on Saturday; polls point to a rightward swing"),
-    ("UNITED STATES", "AMERICAS", "Trump says Putin is welcome at the G20 in Florida"),
+    ("UNITED STATES", "N. AMERICA", "Trump says Putin is welcome at the G20 in Florida"),
     ("AUSTRALIA", "OCEANIA", "Two men sanctioned over Iran-linked antisemitic arson"),
     ("LEBANON", "MIDDLE EAST", "Irish peacekeepers end their Lebanon deployment"),
     ("GAZA", "MIDDLE EAST", "Hamas says a leader's son survived a Gaza strike"),
-    ("UNITED STATES", "AMERICAS", "ACLU fights subpoenas for the identities of ICE critics"),
-    ("CANADA", "AMERICAS", "Poilievre to press the trade case in Washington next week"),
-    ("CANADA", "AMERICAS", "Court rejects a First Nation challenge to Alberta's sovereignty act"),
+    ("UNITED STATES", "N. AMERICA", "ACLU fights subpoenas for the identities of ICE critics"),
+    ("CANADA", "N. AMERICA", "Poilievre to press the trade case in Washington next week"),
+    ("CANADA", "N. AMERICA", "Court rejects a First Nation challenge to Alberta's sovereignty act"),
     ("NETHERLANDS", "EUROPE", "26 endangered turtles seized from luggage at Schiphol"),
     ("UNITED KINGDOM", "EUROPE", "Crossbow fired at a police station in Belfast"),
     ("GERMANY", "EUROPE", "AP correspondent Geir Moulson dies at 54"),
     ("TAIWAN", "EAST ASIA", "Taipei votes on Saturday; Beijing sanctions a rival"),
     ("UNITED KINGDOM", "EUROPE", "33 arrests in a child sexual exploitation inquiry"),
     ("UNITED KINGDOM", "EUROPE", "Burnham confirms a second winter fuel payment"),
-    ("UNITED STATES", "AMERICAS", "OpenAI countersues Apple over trade-secret theft"),
+    ("UNITED STATES", "N. AMERICA", "OpenAI countersues Apple over trade-secret theft"),
     ("FRANCE", "EUROPE", "S&P cuts France's credit outlook to negative"),
-    ("CANADA", "AMERICAS", "Canada Post reports a $451m loss as parcels recover"),
-    ("PARAGUAY", "AMERICAS", "Ex-minister arrested after the Ueno bank collapse"),
+    ("CANADA", "N. AMERICA", "Canada Post reports a $451m loss as parcels recover"),
+    ("PARAGUAY", "LATIN AM.", "Ex-minister arrested after the Ueno bank collapse"),
     ("TAIWAN", "EAST ASIA", "China tests floating bridges for amphibious landings"),
     ("PACIFIC", "OCEANIA", "A dog helps scientists check endangered orcas"),
 ]
 
 REGION_COLOR = {"MIDDLE EAST": RED, "SOUTH ASIA": "#8A4E1B", "EAST ASIA": TEAL,
-                "SOUTHEAST ASIA": GREEN, "EUROPE": NAVY, "AFRICA": OCHRE,
-                "AMERICAS": PURPLE, "OCEANIA": SLATE}
-REGION_SHORT = {"MIDDLE EAST": "MID. EAST", "SOUTH ASIA": "S. ASIA", "EAST ASIA": "E. ASIA",
-                "SOUTHEAST ASIA": "SE ASIA", "EUROPE": "EUROPE", "AFRICA": "AFRICA",
-                "AMERICAS": "AMERICAS", "OCEANIA": "OCEANIA"}
+                "SOUTHEAST ASIA": GREEN, "EUROPE": NAVY, "E. EUROPE": "#35507A",
+                "AFRICA": OCHRE, "N. AMERICA": PURPLE, "LATIN AM.": "#7A3E5C",
+                "OCEANIA": SLATE}
+REGION_SHORT = {k: k for k in REGION_COLOR}
 REGION_ORDER = ["MIDDLE EAST", "SOUTH ASIA", "EAST ASIA", "SOUTHEAST ASIA",
-                "EUROPE", "AFRICA", "AMERICAS", "OCEANIA"]
+                "EUROPE", "E. EUROPE", "AFRICA", "N. AMERICA", "LATIN AM.", "OCEANIA"]
 
 counts = {r: 0 for r in REGION_ORDER}
 for lead in LEADS:
@@ -184,7 +183,7 @@ TOTAL = len(LEADS) + len(BRIEFS)
 # ---------------------------------------------------------------- masthead
 rect(0, 0, 1024, 17, NAVY)
 tracked(10, 5.2, "THE WORLD IN ONE DAY", f(SANS_B, 8.4), "#FFFFFF", 2.0)
-tracked(1014, 5.4, f"{TOTAL} DATED STORIES · 8 REGIONS · ALL FROM FRIDAY 27 NOVEMBER 2026",
+tracked(1014, 5.4, f"{TOTAL} DATED STORIES · 10 REGIONS · ALL FROM FRIDAY 27 NOVEMBER 2026",
         f(SANS_B, 7.0), "#E8DCC6", 0.8, anchor="ra")
 
 text(512, 28, "Friday 27 November 2026", f(SERIF_B, 52), INK, anchor="ma")
@@ -212,11 +211,11 @@ for i, (num, lab, col) in enumerate(stats):
 rule(10, 168, 1004, "#C9BFA9", 0.6)
 
 # ---------------------------------------------------------------- region strip
-rw = (1004 - 7 * 3) / 8
+rw = (1004 - 9 * 3) / 10
 for i, name in enumerate(REGION_ORDER):
     x = 10 + i * (rw + 3)
     rect(x, 172, rw, 13.6, REGION_COLOR[name])
-    tracked(x + 3.6, 176.2, REGION_SHORT[name], f(SANS_B, 6.0), "#FFFFFF", 0.4)
+    tracked(x + 2.6, 176.4, REGION_SHORT[name], f(SANS_B, 5.4), "#FFFFFF", 0.2)
     text(x + rw - 3.6, 176.9, str(counts[name]), f(SANS_B, 7.8), "#FFFFFF", anchor="ra")
 
 # ---------------------------------------------------------------- UTC line
