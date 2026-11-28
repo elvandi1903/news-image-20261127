@@ -157,6 +157,12 @@ BRIEFS = [
     ("TAIWAN", "EAST ASIA", "Taipei votes on Saturday; Beijing sanctions a rival"),
     ("UNITED KINGDOM", "EUROPE", "33 arrests in a child sexual exploitation inquiry"),
     ("UNITED KINGDOM", "EUROPE", "Burnham confirms a second winter fuel payment"),
+    ("UNITED STATES", "AMERICAS", "OpenAI countersues Apple over trade-secret theft"),
+    ("FRANCE", "EUROPE", "S&P cuts France's credit outlook to negative"),
+    ("CANADA", "AMERICAS", "Canada Post reports a $451m loss as parcels recover"),
+    ("PARAGUAY", "AMERICAS", "Ex-minister arrested after the Ueno bank collapse"),
+    ("TAIWAN", "EAST ASIA", "China tests floating bridges for amphibious landings"),
+    ("PACIFIC", "OCEANIA", "A dog helps scientists check endangered orcas"),
 ]
 
 REGION_COLOR = {"MIDDLE EAST": RED, "SOUTH ASIA": "#8A4E1B", "EAST ASIA": TEAL,
@@ -392,17 +398,17 @@ tracked(1009, by + 5.0, f"{len(BRIEFS)} MORE STORIES · SOURCES: REUTERS · AP �
         f(SANS, 6.8), "#F0E6D2", 0.6, anchor="ra")
 
 colw = (1004 - 3 * 6) / 4
-ROWS = 8
+ROWS = 10
 TABS = [RED, TEAL, NAVY, OCHRE]
 for i, (place, region, head) in enumerate(BRIEFS):
     cxi, cyi = i % 4, i // 4
     bx = 15 + cxi * (colw + 6)
-    byy = by + 22 + cyi * ((bh - 26) / ROWS)
+    byy = by + 21 + cyi * ((bh - 25) / ROWS)
     if cxi:
         rect(bx - 3.5, byy, 0.5, (bh - 32) / ROWS - 2, "#D8CDB8")
     text(bx, byy + 2.6, str(10 + i), f(SANS_B, 6.2), TABS[cxi], anchor="lm")
     tracked(bx + 11, byy, place, f(SANS_B, 6.2), RED, 0.3)
-    para(bx + 11, byy + 7.4, head, f(SANS_B, 7.6), colw - 19, "#23201A", 1.12, 2)
+    para(bx + 11, byy + 7.0, head, f(SANS_B, 7.3), colw - 19, "#23201A", 1.10, 2)
 
 # ---------------------------------------------------------------- date check
 rect(10, 982, 1004, 20, "#FBF3E2")
