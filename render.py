@@ -98,7 +98,7 @@ def pill(x, y, label, fill, fg="#FFFFFF", size=6.2, padx=3.4, h=9.4):
 # ---------------------------------------------------------------- masthead
 rect(0, 0, 1024, 17, NAVY)
 tracked(10, 5.2, "THE WORLD IN ONE DAY", f(NARROW_B, 8.4), "#FFFFFF", 2.0)
-tracked(1014, 5.4, "29 DATED STORIES · 11 REGIONS · ALL FROM FRIDAY 27 NOVEMBER 2026",
+tracked(1014, 5.4, "40 DATED STORIES · 8 REGIONS · ALL FROM FRIDAY 27 NOVEMBER 2026",
         f(NARROW_B, 7.0), "#E8DCC6", 0.8, anchor="ra")
 
 text(512, 28, "Friday 27 November 2026", f(SERIF_B, 52), INK, anchor="ma")
@@ -128,18 +128,6 @@ for i, (num, lab, col) in enumerate(stats):
         text(x + sw / 2, 151 + j * 7.8, ln, f(NARROW, 7.8), "#3A3730", anchor="ma")
 rule(10, 168, 1004, "#C9BFA9", 0.6)
 
-# ---------------------------------------------------------------- region strip
-regions = [("MIDDLE EAST", 5, RED), ("ASIA-PACIFIC", 8, TEAL), ("EUROPE", 7, NAVY),
-           ("AFRICA", 2, OCHRE), ("AMERICAS", 5, PURPLE), ("OCEANIA", 2, GREEN)]
-rx = 10
-rw = (1004 - 5 * 3) / 6
-for i, (name, n, col) in enumerate(regions):
-    x = rx + i * (rw + 3)
-    rect(x, 172, rw, 13.6, col)
-    fg = INK if name == "AFRICA" else "#FFFFFF"
-    tracked(x + 4.5, 176.4, name, f(NARROW_B, 6.8), fg, 0.8)
-    text(x + rw - 4.5, 176.6, str(n), f(NARROW_B, 7.8), fg, anchor="ra")
-
 # ---------------------------------------------------------------- UTC line
 rect(10, 190, 1004, 17, "#EDE5D4")
 text(14, 195.2, "THE DAY IN UTC", f(NARROW_B, 7.2), RED)
@@ -153,58 +141,93 @@ for i, (t, lab) in enumerate(ticks):
 
 # ---------------------------------------------------------------- lead cards
 LEADS = [
-    # place, field, badge, headline, summary, illustration, colour
-    ("GAZA", "CONFLICT", "CONFIRMED", "Strike kills two MSF staff at a Gaza clinic",
+    # place, region, field, badge, headline, summary, illustration, colour
+    ("GAZA", "MIDDLE EAST", "CONFLICT", "CONFIRMED", "Strike kills two MSF staff at a Gaza clinic",
      "Doctors Without Borders says its colleagues died when a strike hit the clinic; no independent account of the target.",
      "clinic", RED),
-    ("AUSTRALIA", "POLITICS", "CLAIMED", "Victoria swings right in a state landslide",
+    ("AUSTRALIA", "OCEANIA", "POLITICS", "CLAIMED", "Victoria swings right in a state landslide",
      "The conservative coalition claims Victoria from Labor, a result read as a warning for the federal government.",
      "ballot", NAVY),
-    ("NORWAY", "BUSINESS", "CONFIRMED", "Norse Atlantic files for bankruptcy",
+    ("NORWAY", "EUROPE", "BUSINESS", "CONFIRMED", "Norse Atlantic files for bankruptcy",
      "Its Norwegian unit ran out of short-term funding as fuel costs from the Iran war kept climbing; all flights are cancelled.",
      "plane", SLATE),
-    ("YEMEN", "CONFLICT", "CLAIMED", "Airstrike kills 11, among them children",
+    ("YEMEN", "MIDDLE EAST", "CONFLICT", "CLAIMED", "Airstrike kills 11, among them children",
      "Houthi-run authorities report the toll from a strike in the north; no independent confirmation yet.",
      "rubble", OCHRE),
-    ("NIGER", "SECURITY", "REPORTED", "Islamic State attack kills 13 soldiers",
+    ("NIGER", "AFRICA", "SECURITY", "REPORTED", "Islamic State attack kills 13 soldiers",
      "Militants hit an army post at Sanam in the south-west as attacks spread across the Sahel.",
      "flame", "#7A2E1E"),
-    ("TAIWAN", "ELECTION", "OFFICIAL", "Chiang Wan-an wins a second term in Taipei",
+    ("TAIWAN", "EAST ASIA", "ELECTION", "OFFICIAL", "Chiang Wan-an wins a second term in Taipei",
      "The KMT mayor holds the capital against a strong DPP challenge in a vote watched from Beijing.",
      "tower", TEAL),
-    ("RUSSIA", "MILITARY", "OFFICIAL", "Putin unveils a nuclear-powered missile submarine",
+    ("RUSSIA", "EUROPE", "MILITARY", "OFFICIAL", "Putin unveils a nuclear-powered missile submarine",
      "The navy takes delivery of the boat and says five more of the class will follow before 2030.",
      "submarine", "#22405E"),
-    ("UNITED STATES", "CYBER", "REPORTED", "Hackers breach the Air Force's Cloud One",
+    ("UNITED STATES", "AMERICAS", "CYBER", "REPORTED", "Hackers breach the Air Force's Cloud One",
      "Intruders reached the service's flagship cloud platform; the Pentagon says it is assessing the damage.",
      "cloud", PURPLE),
-    ("JAPAN", "SPORT", "OFFICIAL", "Malinin sets a short-programme world record",
+    ("JAPAN", "EAST ASIA", "SPORT", "OFFICIAL", "Malinin sets a short-programme world record",
      "The American scores 114.81 at the NHK Trophy in Tokyo, beating Nathan Chen's 113.97 from 2022.",
      "skate", GREEN),
 ]
 BRIEFS = [
-    ("FRANCE", "Economy contracts again; France enters recession"),
-    ("NEW ZEALAND", "Final count strips coalition of its majority"),
-    ("INDONESIA", "Search ends for 14 missing after illegal-mine flood"),
-    ("HONG KONG", "Ferry hits dock by oil depot; about 24 hurt"),
-    ("SPAIN", "14 migrants die after boat is rescued off the Canaries"),
-    ("KENYA", "Cult leader convicted of manslaughter over 100 deaths"),
-    ("CANADA", "Prosecutors seek 25 years for poison seller linked to 93 deaths"),
-    ("INDIA", "Police free 160 foreigners in cyber-fraud trafficking raid"),
-    ("BANGLADESH", "Party clashes over brick kilns injure 20; 50 crude bombs fired"),
-    ("MEXICO-US", "Mexico protests DEA tip lines aimed at officials"),
-    ("LATVIA", "Drone alert scrambles NATO fighters"),
-    ("IRAQ", "Trump backs Baghdad's push to control armed groups"),
-    ("SAUDI ARABIA", "Riyadh moves to keep Iraq and Venezuela inside OPEC"),
-    ("PHILIPPINES", "VP Duterte refuses to quit during impeachment trial"),
-    ("PUERTO RICO", "Protests over the cost of living fill San Juan"),
-    ("UNITED KINGDOM", "Cyber incident pauses DWP web services; payments continue"),
-    ("SOUTH KOREA", "Six rescued North Korean fishermen sent home"),
-    ("LEBANON", "Beirut seeks to extend the UNIFIL mission"),
-    ("SERBIA", "Student movement names a presidential candidate"),
-    ("ECUADOR", "Noboa sets out a plan against record violence"),
+    ("FRANCE", "EUROPE", "Economy contracts again; France enters recession"),
+    ("NEW ZEALAND", "OCEANIA", "Final count strips the coalition of its majority"),
+    ("INDONESIA", "SOUTHEAST ASIA", "Search ends for 14 missing after illegal-mine flood"),
+    ("HONG KONG", "EAST ASIA", "Ferry hits dock by an oil depot; about 24 hurt"),
+    ("SPAIN", "EUROPE", "14 migrants die after a boat is rescued off the Canaries"),
+    ("KENYA", "AFRICA", "Cult leader convicted of manslaughter over 100 deaths"),
+    ("CANADA", "AMERICAS", "Prosecutors seek 25 years for a poison seller linked to 93 deaths"),
+    ("INDIA", "SOUTH ASIA", "Police free 160 foreigners in a cyber-fraud trafficking raid"),
+    ("BANGLADESH", "SOUTH ASIA", "Clashes over brick kilns injure 20; 50 crude bombs fired"),
+    ("MEXICO-US", "AMERICAS", "Mexico protests DEA tip lines aimed at officials"),
+    ("LATVIA", "EUROPE", "Drone alert scrambles NATO fighter jets"),
+    ("IRAQ", "MIDDLE EAST", "Trump backs Baghdad's push to control armed groups"),
+    ("SAUDI ARABIA", "MIDDLE EAST", "Riyadh moves to keep Iraq and Venezuela inside OPEC"),
+    ("PHILIPPINES", "SOUTHEAST ASIA", "VP Duterte refuses to quit during an impeachment trial"),
+    ("PUERTO RICO", "AMERICAS", "Protests over the cost of living fill San Juan"),
+    ("UNITED KINGDOM", "EUROPE", "Cyber incident pauses DWP web services; payments continue"),
+    ("SOUTH KOREA", "EAST ASIA", "Six rescued North Korean fishermen sent home"),
+    ("LEBANON", "MIDDLE EAST", "Beirut seeks to extend the UNIFIL mission"),
+    ("SERBIA", "EUROPE", "Student movement names a presidential candidate"),
+    ("ECUADOR", "AMERICAS", "Noboa sets out a plan against record violence"),
+    ("TAIWAN", "EAST ASIA", "Beijing sanctions a rival Taipei mayoral contender"),
+    ("UNITED STATES", "AMERICAS", "Trump says Putin is welcome at the G20 in Florida"),
+    ("AUSTRALIA", "OCEANIA", "Two men sanctioned over Iran-linked antisemitic arson"),
+    ("LEBANON", "MIDDLE EAST", "Irish peacekeepers end their Lebanon deployment"),
+    ("GAZA", "MIDDLE EAST", "Hamas says a leader's son survived a Gaza strike"),
+    ("UNITED STATES", "AMERICAS", "ACLU fights subpoenas for the identities of ICE critics"),
+    ("CANADA", "AMERICAS", "Poilievre to press the trade case in Washington next week"),
+    ("CANADA", "AMERICAS", "Court rejects a First Nation challenge to Alberta's sovereignty act"),
+    ("NETHERLANDS", "EUROPE", "26 endangered turtles seized from luggage at Schiphol"),
+    ("UNITED KINGDOM", "EUROPE", "Crossbow fired at a police station in Belfast"),
+    ("GERMANY", "EUROPE", "AP correspondent Geir Moulson dies at 54"),
 ]
 
+
+# ---------------------------------------------------------------- region strip
+REGION_COLOR = {"MIDDLE EAST": RED, "SOUTH ASIA": "#8A4E1B", "EAST ASIA": TEAL,
+                "SOUTHEAST ASIA": GREEN, "EUROPE": NAVY, "AFRICA": OCHRE,
+                "AMERICAS": PURPLE, "OCEANIA": SLATE}
+REGION_ORDER = ["MIDDLE EAST", "SOUTH ASIA", "EAST ASIA", "SOUTHEAST ASIA",
+                "EUROPE", "AFRICA", "AMERICAS", "OCEANIA"]
+counts = {r: 0 for r in REGION_ORDER}
+for lead in LEADS:
+    counts[lead[1]] += 1
+for brief in BRIEFS:
+    counts[brief[1]] += 1
+
+rx = 10
+rw = (1004 - 7 * 3) / 8
+for i, name in enumerate(REGION_ORDER):
+    x = rx + i * (rw + 3)
+    col = REGION_COLOR[name]
+    rect(x, 172, rw, 13.6, col)
+    short = {"MIDDLE EAST": "MID. EAST", "SOUTH ASIA": "S. ASIA", "EAST ASIA": "E. ASIA",
+             "SOUTHEAST ASIA": "SE ASIA", "EUROPE": "EUROPE", "AFRICA": "AFRICA",
+             "AMERICAS": "AMERICAS", "OCEANIA": "OCEANIA"}[name]
+    tracked(x + 3.6, 176.2, short, f(NARROW_B, 6.0), "#FFFFFF", 0.4)
+    text(x + rw - 3.6, 176.9, str(counts[name]), f(NARROW_B, 7.8), "#FFFFFF", anchor="ra")
 
 def chip(x, y, label, fg="#FFFFFF", bg=None, size=5.6, pad=3.0):
     ft = f(NARROW_B, size)
@@ -347,7 +370,7 @@ BADGE = {"CONFIRMED": ("#DDEBDD", "#22543A"), "OFFICIAL": ("#DCE3EF", "#1E3A5F")
 
 
 def card(x, y, w, h, lead, big):
-    place, field, badge, head, summ, kind, col = lead
+    place, region, field, badge, head, summ, kind, col = lead
     rect(x, y, w, h, "#FFFDF7", "#D8CDB8", 0.6)
     ih = h * (0.44 if big else 0.40)
     illo(kind, x, y, w, ih, col)
@@ -362,23 +385,23 @@ def card(x, y, w, h, lead, big):
     fs = 13.2 if big else 11.2
     ny = ty + 9.6
     ny = para(x + 7, ny, head, f(SANS_B, fs), w - 13, INK, 1.05, 3 if big else 2)
-    para(x + 7, ny + 2.2, summ, f(NARROW, 8.2 if big else 8.0), w - 13, "#3E3A31", 1.16, 3 if big else 3)
+    para(x + 7, ny + 2.4, summ, f(NARROW, 8.6 if big else 8.2), w - 13, "#3E3A31", 1.18, 3 if big else 3)
 
 
 # rows of cards
 top = 214
 gap = 6
 cw = (1004 - 2 * gap) / 3
-row1_h = 160
+row1_h = 150
 for i in range(3):
     card(10 + i * (cw + gap), top, cw, row1_h, LEADS[i], True)
 
-row2_h = 128
+row2_h = 122
 y2 = top + row1_h + gap
 for i in range(3):
     card(10 + i * (cw + gap), y2, cw, row2_h, LEADS[3 + i], False)
 
-row3_h = 128
+row3_h = 122
 y3 = y2 + row2_h + gap
 for i in range(3):
     card(10 + i * (cw + gap), y3, cw, row3_h, LEADS[6 + i], False)
@@ -389,23 +412,23 @@ bh = 1002 - by
 rect(10, by, 1004, bh, "#FFFDF7", "#D8CDB8", 0.6)
 rect(10, by, 1004, 16, NAVY)
 tracked(15, by + 4.8, "MORE FROM THE DAY", f(NARROW_B, 8.0), "#FFFFFF", 1.2)
-tracked(1009, by + 5.0, "20 MORE STORIES · SOURCES: REUTERS · AP · AFP · BBC · AL JAZEERA · CNBC · THE GUARDIAN",
-        f(NARROW, 6.8), "#D9CEBB", 0.6, anchor="ra")
+tracked(1009, by + 5.0, "31 MORE STORIES · SOURCES: REUTERS · AP · AFP · BBC · AL JAZEERA · CNBC · THE GUARDIAN",
+        f(NARROW, 6.8), "#F0E6D2", 0.6, anchor="ra")
 
 colw = (1004 - 3 * 6) / 4
-ROWS = 5
-for i, (place, head) in enumerate(BRIEFS):
+ROWS = 8
+for i, (place, region, head) in enumerate(BRIEFS):
     cxi = i % 4
     cyi = i // 4
     bx = 15 + cxi * (colw + 6)
-    byy = by + 23 + cyi * ((bh - 28) / ROWS)
+    byy = by + 22 + cyi * ((bh - 26) / ROWS)
     if cxi:
         rect(bx - 3.5, byy, 0.5, (bh - 32) / ROWS - 2, "#D8CDB8")
-    tracked(bx, byy, place, f(NARROW_B, 6.8), RED, 0.4)
-    para(bx, byy + 8.4, head, f(NARROW_B, 8.2), colw - 8, "#23201A", 1.14, 2)
+    tracked(bx, byy, place, f(NARROW_B, 6.2), RED, 0.3)
+    para(bx, byy + 7.6, head, f(NARROW_B, 7.8), colw - 8, "#23201A", 1.12, 2)
 
 text(512, 1008, "PUBLISHED 28 NOVEMBER 2026  ·  ONE DAY'S WORLD NEWS, DRAWN FROM THE REPORTING OF 27 NOVEMBER 2026",
-     f(NARROW, 7.0), "#4A4438", anchor="ma")
+     f(NARROW, 7.2), "#2E2A24", anchor="ma")
 
 img = img.resize((1024, 1024), Image.LANCZOS)
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
